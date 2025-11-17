@@ -1,18 +1,25 @@
 // import buttons from MenuCategorites  
+import { useState } from "react";
+//import { menuData } from "../Data";
+import Categories from "./MenuCategories";
+//import Menulist from "./Menulist";
+//import OrderTray from "./OrderTray";
 
 function Menu() {
+const [category, setCategory] = useState("breakfast");
+console.log("Current category:", category);
+//const [order, setOrder] = useState([]);
+
+//const handleAddToOrder = (item) => {
+   //setOrder([...order, item]);
+  //};
+
   return (
-    <>
-    <h1>Menu</h1>
-    <nav>
-      <ul>
-        <li>Breakfast</li>
-        <li>Lunch</li>
-        <li>Dinner</li>
-        <a>Drinks</a> 
-      </ul>
-    </nav>
-    </>
+   <div>
+      
+      <Categories category={category} setCategory={setCategory} />
+      
+    </div>
     // placeholders for the menu buttons breakfast, lunch, dinner, drinks 
   );
 }

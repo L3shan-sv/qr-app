@@ -8,7 +8,7 @@ function App() {
 
   return (
     <>
-     <h1 className="text-3xl font-bold underline">
+     <h1 className="text-3xl font-bold ">
       Home page menu
     </h1> 
     <Menu />

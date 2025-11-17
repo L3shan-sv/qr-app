@@ -1,9 +1,20 @@
 // use to switch categories 
-function Categegories(){
+function Categories({ category, setCategory }){
     return (
-        <div>
-            <><button>breakfast</button></>
-        </div>
+    <div style={{ display: "flex", gap: "1rem" }}>
+      <button onClick={() => setCategory("breakfast")}>
+        Breakfast
+      </button>
+      <button onClick={() => setCategory("lunch")}>
+        Lunch
+      </button>
+      <button onClick={() => setCategory("dinner")}>
+        Dinner
+      </button>
+      <button onClick={() => setCategory("drinks")}>
+        Drinks
+      </button>
+    </div>
     )
 }
-export default Categegories
+export default Categories
