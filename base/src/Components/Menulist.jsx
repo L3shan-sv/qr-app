@@ -1,4 +1,3 @@
-// displays list based on category 
 import MenuItemCard from "./MenuItemCard";
 
 function Menulist({ items, addToOrder }) {
@@ -8,7 +7,7 @@ function Menulist({ items, addToOrder }) {
 
   return (
     <div>
-      {items.map(item => (
+      {items.map((item) => (
         <MenuItemCard
           key={item.id}
           item={item}
@@ -18,4 +17,5 @@ function Menulist({ items, addToOrder }) {
     </div>
   );
 }
-export default Menulist
+
+export default Menulist;

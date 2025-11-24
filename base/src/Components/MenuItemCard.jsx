@@ -1,6 +1,6 @@
 function MenuItemcard({ item, addToOrder }){
     return (
-    <div className="bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 p-4 border border-gray-100">
+    <div className="bg-white rounded-lg shadow-md hover:shadow-lg hover:scale-105 transition-transform duration-300 p-4 border border-gray-100 flex flex-col">
   <div className="flex justify-between items-start mb-3">
     <h3 className="font-semibold text-gray-800 text-lg leading-tight">{item.name}</h3>
     {item.isPopular && (
