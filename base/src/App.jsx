@@ -1,17 +1,17 @@
-import { useState } from 'react'
-
 import './App.css'
 import Menu from './Components/Menu'
 
 function App() {
-  const [count, setCount] = useState(0)
+ 
 
   return (
     <>
-     <h1 className="text-3xl font-bold ">
-      Home page menu
+    <div className='border-8 border-purple-300'>
+     <h1 className="text-3xl font-bold font-sans p-3 text-2xl text-center">
+       Menu
     </h1> 
     <Menu />
+    </div>
     </>
   )
 }
