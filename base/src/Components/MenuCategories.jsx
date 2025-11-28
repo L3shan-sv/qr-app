@@ -6,9 +6,9 @@ function Categories({ categories, category, setCategory }) {
           key={c.id}
           onClick={() => setCategory(c.name.toLowerCase())}
           className={`w-24 h-24 flex items-center justify-center 
-            bg-neutral-primary-soft border-4 border-default 
-            rounded-full shadow-xs text-center
-            ${category === c.name.toLowerCase() ? "ring-4 ring-black" : ""}`}
+            bg-inherit border-2 border-gray-800 rounded-lg  
+             shadow-xs text-center
+            ${category === c.name.toLowerCase() ? "ring-4 ring-stone-800" : ""}`}
         >
           {c.name}
         </button>
