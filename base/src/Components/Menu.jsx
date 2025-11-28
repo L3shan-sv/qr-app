@@ -3,7 +3,7 @@ import Categories from "./MenuCategories";
 import Menulist from "./Menulist";
 import OrderTray from "./OrderTray";
 import { API_URL } from "../config";
-import { FiShoppingCart } from "react-icons/fi";
+import { MdOutlineFoodBank } from "react-icons/md";
 
 export default function MenuPage() {
   const [categories, setCategories] = useState([]);
@@ -108,7 +108,7 @@ export default function MenuPage() {
     <div className="relative p-4">
       {/* Categories + Menu */}
       <Categories categories={categories} category={category} setCategory={setCategory} />
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      <div className="w-full max-w-6xl mx-auto px-4">
         <Menulist items={items} addToOrder={handleAddToOrder} />
       </div>
 
@@ -117,7 +117,7 @@ export default function MenuPage() {
         onClick={() => setIsTrayOpen(!isTrayOpen)}
         className="fixed bottom-5 right-5 z-50 bg-emerald-700 text-white p-4 rounded-full shadow-lg hover:bg-emerald-600 transition"
       >
-        <FiShoppingCart size={24} />
+        <MdOutlineFoodBank  size={24} />
         {order.length > 0 && (
           <span className="absolute top-0 right-0 bg-red-500 text-xs w-5 h-5 flex items-center justify-center rounded-full text-white">
             {order.length}

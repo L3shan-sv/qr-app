@@ -1,18 +1,28 @@
 import bgImg from "../assets/food.jpg";
 
 function MenuItemCard({ item, addToOrder }) {
-  // Placeholder image if backend has no image yet
-  const placeholder = `${bgImg}`;
+  const placeholder = bgImg;
+
+  // Safely extract the image
+  const imageSrc =
+    item.image_url ||
+    item.image ||
+    item.imageUrl ||
+    item.img ||
+    placeholder;
 
   return (
-    <div className="bg-white/20 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl hover:scale-[1.02] transition-all duration-300 w-full max-w-sm mx-auto">
-      
+    <div className="bg-white/20 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg 
+overflow-hidden hover:shadow-xl hover:scale-[1.02] transition-all duration-300 w-full">
+
+
       {/* IMAGE */}
-      <div className="w-full h-40 overflow-hidden">
+      <div className="w-full h-44 overflow-hidden bg-black/10">
         <img
-          src={item.image_url || placeholder}
+          src={imageSrc}
           alt={item.name}
           className="w-full h-full object-cover"
+          onError={(e) => (e.target.src = placeholder)} // If broken image → replace with placeholder
         />
       </div>
 
@@ -28,19 +38,17 @@ function MenuItemCard({ item, addToOrder }) {
           )}
         </div>
 
-        {/* PRICE */}
         <p className="text-lg font-semibold text-emerald-300 mb-2">
           KES {item.price}
         </p>
 
-        {/* DESCRIPTION */}
         {item.description && (
           <p className="text-gray-200 text-sm opacity-90 line-clamp-2 mb-4">
             {item.description}
           </p>
         )}
 
-        {/* ADD BUTTON */}
+        {/* BUTTON */}
         <button
           onClick={() => addToOrder(item)}
           className="w-full bg-emerald-900 hover:bg-emerald-800 text-white font-semibold py-2 rounded-xl transition-all shadow-md flex items-center justify-center space-x-2"
